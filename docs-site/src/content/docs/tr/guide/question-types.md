@@ -235,7 +235,8 @@ seçin. **Cevap süresi**: 10, 20, 30 ya da 60 saniye (varsayılan 20).
 
 **İsimler:** sunumda bilgi yarışması sorusu varsa telefonlar önce liderlik tablosu için bir isim
 ister; "Hızlı Kartal" gibi hazır bir öneri olduğu gibi kullanılabilir. İsimler en fazla 24
-karakterdir.
+karakterdir. Telefonun üst kısmındaki **… olarak oynuyorsunuz** yazısına dokunan kişi ismini
+istediği zaman, soru açıkken bile değiştirebilir; puanları korunur.
 
 **Cevaplamak:** geri sayım soruyu sunum ekranında açtığınızda başlar; soruya geri dönmek ya da
 sonuçları sıfırlamak süreyi yeniden başlatır. Tek dokunuş cevaplar; herkes bir kez cevaplar.
@@ -255,7 +256,8 @@ saniyede) arasında puan alır. İki ayar bunu soru başına değiştirir:
 çubuklar doğru seçenek **Doğru** diye işaretlenmiş olarak açılır; her telefon doğru bilip
 bilmediğini, puanını, toplamını ve sırasını gösterir. Liderlik tablosu için kupa düğmesini seçin ya
 da <kbd>L</kbd> tuşuna basın: puanlarıyla ilk 10 kişi; eşit puanlılar aynı sırayı paylaşır.
-**İsimleri denetle** her ismin yanına bir ✕ koyar; gizlenen isim "İsimsiz" olarak görünür.
+**İsimleri denetle** her ismin yanına bir ✕ koyar; gizlenen isim, o kişi ismini değiştirene kadar
+"İsimsiz" olarak görünür.
 
 ## Çoklu ölçek
 

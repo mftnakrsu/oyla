@@ -3,6 +3,7 @@ import {
   isSharedOnPhones,
   isTimed,
   LIMITS,
+  type NicknameAck,
   type PublicQuestion,
   type QuestionTypeKey,
   type QuizPublicConfig,
@@ -22,6 +23,7 @@ import { formatJoinCode } from '../lib/format';
 import { usePalette } from '../lib/palette';
 import { useCountdown } from '../live/useCountdown';
 import { useParticipantSession } from '../live/useParticipantSession';
+import { PencilIcon } from '../question-types/icons';
 import { getQuestionTypeUi } from '../question-types/registry';
 import { inputClass } from '../question-types/shared';
 
@@ -92,35 +94,63 @@ function suggestNickname(adjectives: string, animals: string): string {
   return `${pick(adjectives)} ${pick(animals)}`.trim();
 }
 
-/** Asked once per presentation with a quiz, before anything else; a suggestion is ready. */
+/**
+ * Asked once per presentation with a quiz, before anything else; a suggestion is ready. With a
+ * `current` name it is the shorter form that changes it, and `onClose` leaves the name as it is.
+ */
 function NicknameForm({
+  current,
   onSubmit,
+  onClose,
 }: {
-  onSubmit(nickname: string): Promise<{ ok: true } | { ok: false; error: { code: ErrorCode } }>;
+  current?: string;
+  onSubmit(nickname: string): Promise<NicknameAck>;
+  onClose?(): void;
 }) {
   const { t } = useI18n();
   const id = useId();
+  const field = useRef<HTMLInputElement>(null);
   const suggest = () => suggestNickname(t('nickname.adjectives'), t('nickname.animals'));
-  const [name, setName] = useState(suggest);
+  const [name, setName] = useState(current ?? suggest);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorCode | null>(null);
+  const changing = current !== undefined;
+
+  // Opened by tapping the name: typing replaces it.
+  useEffect(() => {
+    if (!changing) return;
+    field.current?.focus();
+    field.current?.select();
+  }, [changing]);
+
   return (
     <form
-      className="flex flex-col gap-5 py-6"
+      className={`flex flex-col ${changing ? 'gap-4 pt-4 pb-1' : 'gap-5 py-6'}`}
       onSubmit={async (event) => {
         event.preventDefault();
         if (!name.trim() || busy) return;
+        // Nothing to change. Sending the same name would bring it back if the presenter hid it.
+        if (name.trim() === current) {
+          onClose?.();
+          return;
+        }
         setBusy(true);
         setError(null);
         const ack = await onSubmit(name);
         setBusy(false);
-        if (!ack.ok) setError(ack.error.code);
+        if (ack.ok) onClose?.();
+        else setError(ack.error.code);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && !busy) onClose?.();
       }}
     >
-      <div>
-        <h1 className="text-3xl font-semibold leading-tight">{t('nickname.title')}</h1>
-        <p className="mt-2 text-lg text-muted">{t('nickname.body')}</p>
-      </div>
+      {changing ? null : (
+        <div>
+          <h1 className="text-3xl font-semibold leading-tight">{t('nickname.title')}</h1>
+          <p className="mt-2 text-lg text-muted">{t('nickname.body')}</p>
+        </div>
+      )}
       {error ? <ErrorNotice code={error} /> : null}
       <div className="flex flex-col gap-2">
         <label htmlFor={id} className="font-medium">
@@ -128,6 +158,7 @@ function NicknameForm({
         </label>
         <div className="flex gap-2">
           <input
+            ref={field}
             id={id}
             className={inputClass}
             value={name}
@@ -144,14 +175,80 @@ function NicknameForm({
           </button>
         </div>
       </div>
-      <button
-        type="submit"
-        disabled={!name.trim() || busy}
-        className={buttonClass('primary', 'lg', 'w-full')}
-      >
-        {t('nickname.submit')}
-      </button>
+      <div className="flex gap-2">
+        {changing ? (
+          <button
+            type="button"
+            disabled={busy}
+            className={buttonClass('secondary', 'lg', 'shrink-0')}
+            onClick={onClose}
+          >
+            {t('common.cancel')}
+          </button>
+        ) : null}
+        <button
+          type="submit"
+          disabled={!name.trim() || busy}
+          className={buttonClass('primary', 'lg', 'w-full')}
+        >
+          {t(changing ? 'common.save' : 'nickname.submit')}
+        </button>
+      </div>
     </form>
+  );
+}
+
+/**
+ * The title and, once picked, the leaderboard name: a button that opens the name form right here,
+ * so the question and its countdown stay on screen below.
+ */
+function TitleBar({
+  title,
+  nickname,
+  onRename,
+}: {
+  title: string;
+  nickname: string | null | undefined;
+  onRename(nickname: string): Promise<NicknameAck>;
+}) {
+  const { t } = useI18n();
+  const [renaming, setRenaming] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  const playingAs = t('nickname.playingAs', { name: nickname ?? '' });
+
+  // When the form closes with the focus in it, the name gets the focus back and screen readers
+  // read it out. Someone who already went on to the question stays there.
+  useEffect(() => {
+    if (!renaming) return;
+    return () => {
+      if (document.activeElement === document.body) button.current?.focus();
+    };
+  }, [renaming]);
+
+  return (
+    <div className="border-b-2 border-line pb-3">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="truncate font-medium text-muted">{title}</p>
+        {nickname ? (
+          <button
+            ref={button}
+            type="button"
+            aria-label={`${playingAs}, ${t('nickname.change')}`}
+            aria-expanded={renaming}
+            onClick={() => setRenaming((open) => !open)}
+            // The padding is room for a thumb; the margin keeps it from making the bar taller.
+            className="-my-3 flex max-w-3/4 shrink-0 items-center gap-1.5 rounded-md py-3 text-sm text-muted hover:text-ink"
+          >
+            <span className="truncate">{playingAs}</span>
+            <PencilIcon className="size-[1em] shrink-0" />
+          </button>
+        ) : null}
+      </div>
+      {nickname && renaming ? (
+        <NicknameForm current={nickname} onSubmit={onRename} onClose={() => setRenaming(false)} />
+      ) : null}
+    </div>
   );
 }
 
@@ -435,14 +532,11 @@ export function JoinPage() {
         <LanguageSwitcher />
       </header>
       {status === 'ready' && session.title ? (
-        <div className="flex items-baseline justify-between gap-3 border-b-2 border-line pb-3">
-          <p className="truncate font-medium text-muted">{session.title}</p>
-          {session.state?.nickname ? (
-            <p className="shrink-0 truncate text-sm text-muted">
-              {t('nickname.playingAs', { name: session.state.nickname })}
-            </p>
-          ) : null}
-        </div>
+        <TitleBar
+          title={session.title}
+          nickname={session.state?.nickname}
+          onRename={session.setNickname}
+        />
       ) : null}
       {status === 'ready' && !session.connected ? (
         <p role="status" className="mt-3 rounded-xl bg-danger-soft px-4 py-2 text-sm font-medium">

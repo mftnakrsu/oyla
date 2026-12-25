@@ -26,6 +26,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - **Multi-scale question type:** people rate 2 to 8 statements on the same scale in one form, and
   the screen shows the average per statement as horizontal bars. The CSV writes an answer as
   `Pace: 4; Examples: 5`. Closes [#12].
+- **Quiz: change your leaderboard name.** "Playing as …" on the phone is a button that opens the
+  name form again, before, during or after a question; the question stays on screen and its
+  countdown runs on. If the presenter hid the old name, the new one shows. Closes [#18].
 
 ### Changed
 
@@ -82,4 +85,5 @@ Socket.IO; four colour themes; English and Turkish; no accounts; one Docker cont
 [#7]: https://github.com/mftnakrsu/oyla/issues/7
 [#12]: https://github.com/mftnakrsu/oyla/issues/12
 [#17]: https://github.com/mftnakrsu/oyla/issues/17
+[#18]: https://github.com/mftnakrsu/oyla/issues/18
 [#20]: https://github.com/mftnakrsu/oyla/issues/20
