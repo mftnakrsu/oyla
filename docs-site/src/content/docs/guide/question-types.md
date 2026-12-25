@@ -233,7 +233,8 @@ answer**: 10, 20, 30 or 60 seconds (default 20).
 
 **Names:** when a presentation has a quiz question, phones first ask for a name for the
 leaderboard, with a suggestion such as "Quick Eagle" ready to keep. Names are up to 24
-characters.
+characters. Tapping **Playing as …** at the top of the phone changes the name at any time, also
+while a question is open; the points stay.
 
 **Answering:** the countdown starts when you open the question on the presenter screen, and
 coming back to it or resetting it starts it again. One tap answers; each person answers once.
@@ -253,7 +254,8 @@ answer arrived. Two settings change this per question:
 When it is up, the bars appear with the right option marked **Correct**, and each phone shows
 whether it was right, its points, its total and its place. Select the trophy button or press
 <kbd>L</kbd> for the leaderboard: the top 10 with their points; people with the same points share
-a place. **Moderate names** puts a ✕ next to each name; a hidden name shows as "Anonymous".
+a place. **Moderate names** puts a ✕ next to each name; a hidden name shows as "Anonymous" until
+that person changes it.
 
 ## Multi-scale
 

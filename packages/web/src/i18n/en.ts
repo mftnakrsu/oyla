@@ -13,6 +13,8 @@ export const en = {
   'common.delete': 'Delete',
   'common.confirmDelete': 'Click again to delete',
   'common.confirmReset': 'Click again to reset',
+  'common.cancel': 'Cancel',
+  'common.save': 'Save',
   'common.saving': 'Saving…',
   'common.saved': 'Saved',
   'common.retry': 'Try again',
@@ -181,6 +183,7 @@ export const en = {
   'nickname.submit': 'Join the quiz',
   'nickname.shuffle': 'Suggest another',
   'nickname.playingAs': 'Playing as {name}',
+  'nickname.change': 'Change name',
   'nickname.adjectives':
     'Quick,Calm,Brave,Clever,Lucky,Sunny,Bold,Witty,Swift,Gentle,Curious,Cheerful',
   'nickname.animals': 'Eagle,Owl,Fox,Otter,Panda,Tiger,Dolphin,Falcon,Koala,Lynx,Badger,Heron',

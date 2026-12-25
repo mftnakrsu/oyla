@@ -13,6 +13,8 @@ export const de: Record<MessageKey, string> = {
   'common.delete': 'Löschen',
   'common.confirmDelete': 'Zum Löschen erneut klicken',
   'common.confirmReset': 'Zum Zurücksetzen erneut klicken',
+  'common.cancel': 'Abbrechen',
+  'common.save': 'Speichern',
   'common.saving': 'Wird gespeichert…',
   'common.saved': 'Gespeichert',
   'common.retry': 'Erneut versuchen',
@@ -190,6 +192,7 @@ export const de: Record<MessageKey, string> = {
   'nickname.submit': 'Am Quiz teilnehmen',
   'nickname.shuffle': 'Anderen Vorschlag',
   'nickname.playingAs': 'Du spielst als {name}',
+  'nickname.change': 'Namen ändern',
   'nickname.adjectives':
     'Schneller,Ruhiger,Mutiger,Kluger,Glücklicher,Sonniger,Kühner,Witziger,Flinker,Sanfter,Neugieriger,Fröhlicher',
   'nickname.animals': 'Adler,Fuchs,Tiger,Delfin,Falke,Luchs,Dachs,Panda,Otter,Koala,Hase,Wolf',

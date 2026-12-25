@@ -13,6 +13,8 @@ export const tr: Record<MessageKey, string> = {
   'common.delete': 'Sil',
   'common.confirmDelete': 'Silmek için tekrar tıklayın',
   'common.confirmReset': 'Sıfırlamak için tekrar tıklayın',
+  'common.cancel': 'Vazgeç',
+  'common.save': 'Kaydet',
   'common.saving': 'Kaydediliyor…',
   'common.saved': 'Kaydedildi',
   'common.retry': 'Tekrar dene',
@@ -182,6 +184,7 @@ export const tr: Record<MessageKey, string> = {
   'nickname.submit': 'Yarışmaya katıl',
   'nickname.shuffle': 'Başka öner',
   'nickname.playingAs': '{name} olarak oynuyorsunuz',
+  'nickname.change': 'İsmi değiştir',
   'nickname.adjectives':
     'Hızlı,Sakin,Cesur,Zeki,Şanslı,Neşeli,Atak,Esprili,Çevik,Nazik,Meraklı,Güler Yüzlü',
   'nickname.animals':

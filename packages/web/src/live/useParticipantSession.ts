@@ -25,7 +25,7 @@ export interface ParticipantSession {
   submit(questionId: string, response: unknown): Promise<ResponseSubmitAck>;
   /** Marks the question as fully answered (the server said no answers are left). */
   markAnswered(questionId: string): void;
-  /** Picks the leaderboard name (quiz). */
+  /** Picks or changes the leaderboard name (quiz). */
   setNickname(nickname: string): Promise<NicknameAck>;
 }
 

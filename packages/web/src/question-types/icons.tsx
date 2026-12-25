@@ -112,6 +112,14 @@ export function CloseIcon({ className = 'size-[1em]' }: { className?: string }) 
   );
 }
 
+export function PencilIcon({ className = 'size-[1em]' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" {...inline} className={className}>
+      <path d="M4 20l1-4L16 5l3 3L8 19zM13.5 7.5l3 3" />
+    </svg>
+  );
+}
+
 export function ArrowUpIcon({ className = 'size-[1em]' }: { className?: string }) {
   return (
     <svg aria-hidden="true" {...inline} className={className}>
